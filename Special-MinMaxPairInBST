@@ -1,0 +1,20 @@
+package BINARY_SEARCH_TREES;
+
+public class MinMaxPair {
+    static class Pair{
+        int min;
+        int max;
+        Pair(int min,int max){
+            this.min=min;
+            this.max=max;
+        }
+    }
+    public Pair findMinMaxPair(TreeNode root){
+        if(root==null) return new Pair(Integer.MAX_VALUE,Integer.MIN_VALUE);
+        Pair lst=findMinMaxPair(root.left);
+        Pair rst=findMinMaxPair(root.right);
+        int max=Math.max(root.val,Math.max(lst.max,rst.max));
+        int min=Math.min(root.val,Math.min(lst.min,rst.min));
+        return new Pair(min,max);
+    }
+}
