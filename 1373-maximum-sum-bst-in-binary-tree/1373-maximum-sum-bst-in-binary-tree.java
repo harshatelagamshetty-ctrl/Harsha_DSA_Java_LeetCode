@@ -29,14 +29,14 @@ class Solution {
     }
     public int maxSumBST(TreeNode root) {
         list=new ArrayList<>();
-        Quad sample=maxMinPair(root);
+        Quad sample=Info(root);
         List<Integer> ans=new ArrayList<>();
          return list.isEmpty() ? 0 : Math.max(0, Collections.max(list));
     }
-    public Quad maxMinPair(TreeNode root){
+    public Quad Info(TreeNode root){
         if(root==null) return new Quad(Integer.MIN_VALUE,Integer.MAX_VALUE,true,0);
-        Quad lst=maxMinPair(root.left);
-        Quad rst=maxMinPair(root.right);
+        Quad lst=Info(root.left);
+        Quad rst=Info(root.right);
         int max=Math.max(root.val,Math.max(lst.max,rst.max));
         int min=Math.min(root.val,Math.min(lst.min,rst.min));
         int sum=root.val+lst.sum+ rst.sum;
