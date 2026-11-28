@@ -45,10 +45,4 @@ class Solution {
         
         return new Quad(max,min,isBST,sum);
     }
-    public int sum(TreeNode root){
-        if(root==null) return 0;
-        int leftSum=sum(root.left);
-        int rightSum=sum(root.right);
-        return root.val+leftSum+rightSum;
-    }
 }
