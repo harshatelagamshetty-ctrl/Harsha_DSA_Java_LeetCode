@@ -1,0 +1,24 @@
+package BINARY_SEARCH_TREES;
+
+public class SpecialCode {
+    public static class Info{
+        int min;
+        int max;
+        int size;
+        int sum;
+        Info(int min,int max,int size,int sum){
+            this.min=min;this.max=max;
+            this.size=size;this.sum=sum;
+        }
+    }
+    public Info sol(TreeNode root){
+        if(root==null) return new Info(Integer.MAX_VALUE,Integer.MIN_VALUE,0,0);
+        Info lst=sol(root.left);
+        Info rst=sol(root.right);
+        int min=Math.min(root.val,Math.min(lst.min,rst.min));
+        int max=Math.max(root.val,Math.max(lst.max,rst.max));
+        int sum=root.val+lst.sum+rst.sum;
+        int size =1+lst.size+rst.size;
+        return new Info(min,max,size,sum);
+    }
+}
