@@ -1,48 +1,31 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
-class Solution {
-    static List<Integer>list;
-    static class Quad{
-        int max;
+public class Solution {
+    public static int res;
+    public static class Info{
         int min;
-        int sum;
+        int max;
         boolean isBST;
-        Quad(int max,int min,boolean isBST,int sum){
-            this.max=max;
-            this.min=min;
-            this.isBST=isBST;
-            this.sum=sum;
+        int sum;
+        public Info(int min, int max, boolean isBST, int sum) {
+            this.min = min;
+            this.max = max;
+            this.isBST = isBST;
+            this.sum = sum;
         }
     }
-    public int maxSumBST(TreeNode root) {
-        list=new ArrayList<>();
-        Quad sample=Info(root);
-        List<Integer> ans=new ArrayList<>();
-         return list.isEmpty() ? 0 : Math.max(0, Collections.max(list));
+    public int maxSumBST(TreeNode root){
+        res=0;
+        Info sample=dfs(root);
+        return res;
     }
-    public Quad Info(TreeNode root){
-        if(root==null) return new Quad(Integer.MIN_VALUE,Integer.MAX_VALUE,true,0);
-        Quad lst=Info(root.left);
-        Quad rst=Info(root.right);
-        int max=Math.max(root.val,Math.max(lst.max,rst.max));
+    public Info dfs(TreeNode root){
+        if(root==null) return new Info(Integer.MAX_VALUE,Integer.MIN_VALUE,true,0);
+        Info lst=dfs(root.left);
+        Info rst=dfs(root.right);
         int min=Math.min(root.val,Math.min(lst.min,rst.min));
-        int sum=root.val+lst.sum+ rst.sum;
+        int max=Math.max(root.val,Math.max(lst.max,rst.max));
         boolean isBST=root.val>lst.max && root.val<rst.min && lst.isBST && rst.isBST;
-        if(isBST) list.add(sum);
-        
-        return new Quad(max,min,isBST,sum);
+        int sum=root.val+lst.sum+rst.sum;
+        if(isBST) res=Math.max(res,sum);
+        return new Info(min,max,isBST,sum);
     }
 }
