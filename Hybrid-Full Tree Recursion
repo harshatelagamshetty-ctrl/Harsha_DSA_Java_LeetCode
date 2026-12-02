@@ -11,6 +11,33 @@ public class SpecialCode {
             this.size=size;this.sum=sum;
         }
     }
+
+    public static void main(String[] args) {
+
+    /*
+             10
+            /  \
+           5    15
+          / \     \
+         2   7     20
+    */
+
+        TreeNode root = new TreeNode(10);
+        root.left = new TreeNode(5);
+        root.right = new TreeNode(15);
+        root.left.left = new TreeNode(2);
+        root.left.right = new TreeNode(7);
+        root.right.right = new TreeNode(20);
+
+        SpecialCode obj = new SpecialCode();
+
+        Info result = obj.sol(root);
+
+        System.out.println("Minimum Value : " + result.min);
+        System.out.println("Maximum Value : " + result.max);
+        System.out.println("Total Nodes   : " + result.size);
+        System.out.println("Total Sum     : " + result.sum);
+    }
     public Info sol(TreeNode root){
         if(root==null) return new Info(Integer.MAX_VALUE,Integer.MIN_VALUE,0,0);
         Info lst=sol(root.left);
