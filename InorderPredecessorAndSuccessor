@@ -1,0 +1,20 @@
+package BINARY_SEARCH_TREES;
+
+public class InorderPredecessorAndSuccessor {
+    public TreeNode inorderPredecessor(TreeNode root){
+        if (root == null || root.left == null) {
+            return null;
+        }
+        TreeNode pred=root;
+        pred=pred.left;
+        while(pred.right!=null) pred=pred.right;
+        return pred;
+    }
+    public TreeNode inorderSuccessor(TreeNode root){
+        if(root==null|| root.right==null) return null;
+        TreeNode succ=root;
+        succ=succ.right;
+        while(succ.left!=null) succ=succ.left;
+        return succ;
+    }
+}
