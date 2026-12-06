@@ -14,17 +14,26 @@
  * }
  */
 class Solution {
-    static int binaryTilt=0;
-    public int findTilt(TreeNode root){
-        binaryTilt=0;
-        int TreeSum=sum(root);
-        return binaryTilt;
+        public static List<TreeNode>list;
+    public int findTilt(TreeNode root) {
+        list=new ArrayList<>();
+        dfs(root);
+        int sum=0;
+        for(int i=0;i<list.size();i++){
+            sum+=Math.abs(sum(list.get(i).left)-sum(list.get(i).right));
+        }
+        return sum;
+    }
+    public void dfs(TreeNode root){
+        if(root==null) return;
+        list.add(root);
+        dfs(root.left);
+        dfs(root.right);
     }
     public int sum(TreeNode root){
         if(root==null) return 0;
-        int leftSum=sum(root.left);
-        int rightSum=sum(root.right);
-        binaryTilt+=Math.abs(leftSum-rightSum);
-        return leftSum+rightSum+root.val;
+        int left=sum(root.left);
+        int right=sum(root.right);
+        return root.val+left+right;
     }
 }
