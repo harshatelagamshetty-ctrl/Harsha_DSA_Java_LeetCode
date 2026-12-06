@@ -1,0 +1,20 @@
+package BINARY_TREES;
+import java.util.*;
+
+public class RootToLeafPaths {
+    public void dfs(List<List<TreeNode>>ans ,List<TreeNode>arr, TreeNode root){
+        if(root==null) return;
+        if(root.left==null && root.right==null){
+            arr.add(root);
+            ans.add(new ArrayList<>(arr));
+            arr.remove(arr.getLast());
+            return;
+        }
+        arr.add(root);
+        dfs(ans,arr,root.left);
+        dfs(ans,arr,root.right);
+        arr.remove(arr.getLast()); // backtracking partw
+        //NOTE: when you are moving back ...make sure that you remove the last value in the list
+        return;
+    }
+}
