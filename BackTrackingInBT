@@ -14,7 +14,7 @@ public class RootToLeafPaths {
         dfs(ans,arr,root.left);
         dfs(ans,arr,root.right);
         arr.remove(arr.getLast()); // backtracking partw
-        //NOTE: when you are moving back ...make sure that you remove the last value in the list
+         // NOTE: When you go down, you add. When you come back up, you remove.
         return;
     }
 }
